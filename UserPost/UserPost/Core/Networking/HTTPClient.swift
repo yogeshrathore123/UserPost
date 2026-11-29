@@ -13,7 +13,7 @@ protocol HTTPClient: Sendable {
     func request<T: Decodable & Sendable>(_ endpoint: any Endpoint) async throws -> T
 }
 
-struct URLSessionHTTPClient: HTTPClient {
+nonisolated struct URLSessionHTTPClient: HTTPClient {
     private let session: URLSession
     private let decoder: JSONDecoder
     
