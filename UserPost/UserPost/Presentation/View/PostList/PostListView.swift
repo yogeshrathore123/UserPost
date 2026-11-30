@@ -38,7 +38,11 @@ struct PostListView: View {
             ContentUnavailableView("No Data available", systemImage: "error")
         } else {
             List(posts) { post in
-                PostRowView(post: post)
+                NavigationLink {
+                    PostDetailView(post: post)
+                } label: {
+                    PostRowView(post: post)
+                }
             }
             .listStyle(.plain)
         }
