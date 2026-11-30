@@ -7,20 +7,14 @@
 
 import SwiftUI
 
+/// Root view: owns the root ViewModel's lifetime ('@State') and hands it to the feature view.
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-                .font(.largeTitle)
-                .foregroundStyle(Color.red)
-        }
-        .padding()
+    @State private var postListViewModel: PostListViewModel
+    
+    init(container: AppDependancyContainer) {
+        _postListViewModel = State(initialValue: container.makePostListViewModel())
     }
-}
-
-#Preview {
-    ContentView()
+    var body: some View {
+        PostListView(viewModel: postListViewModel)
+    }
 }

@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct UserPostApp: App {
+    private let container = AppDependancyContainer()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(container: container)
         }
     }
 }
