@@ -300,3 +300,7 @@ To add another feature:
 6. Add unit tests at each boundary.
 
 To add caching or persistence, add a concrete repository implementation that satisfies `PostRepository` and inject it through the composition root. The use case and presentation code would not need to change.
+
+## Interview preparation
+
+For senior iOS interview preparation focused on banking and enterprise applications, see [Senior iOS Banking Interview Questions and Answers](./Senior_iOS_Banking_Interview_QA.md).
