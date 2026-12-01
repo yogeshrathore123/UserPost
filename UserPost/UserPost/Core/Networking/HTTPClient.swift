@@ -35,13 +35,10 @@ nonisolated struct URLSessionHTTPClient: HTTPClient {
             throw NetworkError.statusCode(httpResponse.statusCode)
         }
         
-        guard !data.isEmpty else {
-            throw NetworkError.emptyData
-        }
-        
         do{
             return try decoder.decode(T.self, from: data)
         } catch {
+            print("Decoding error:", error, "| body", String(decoding: data, as: UTF8.self))
             throw NetworkError.decodingFailed
         }
     }
